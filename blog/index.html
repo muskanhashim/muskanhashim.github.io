@@ -34,6 +34,45 @@
       letter-spacing: 0.02em;
     }
 
+    /* song of the week, under the rule where the eye already is. One line
+       here: this page has no margin to put a sign in. */
+    .sotw {
+      margin: -34px 0 42px;
+      line-height: 1.6;
+    }
+
+    .sotw b {
+      font-weight: normal;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 0.5em;
+    }
+
+    .sotw a {
+      position: relative;
+      display: inline-block;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .sotw a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 300ms cubic-bezier(.2,.7,.3,1);
+    }
+
+    .sotw a:hover { color: var(--accent); }
+    .sotw a:hover::after { width: 100%; }
+
+    @media (prefers-reduced-motion: reduce) { .sotw a::after { transition: none; } }
+
     .head {
       display: flex;
       justify-content: space-between;
@@ -317,6 +356,10 @@
       <h1>blog</h1>
       <a class="elsewhere" href="/photos/">photo gallery &rarr;</a>
     </div>
+
+    <aside class="sotw">
+      <b>song of the week</b><a href="https://music.apple.com/us/album/bad-at-love/1358793829?i=1358794868" rel="noopener" target="_blank">bad at love, halsey</a>
+    </aside>
 
     <div class="views">
       <button type="button" data-view="wall" aria-pressed="true">word cloud</button>
