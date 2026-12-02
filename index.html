@@ -60,6 +60,53 @@
     .go:hover::after { width: 100%; }
     @media (prefers-reduced-motion: reduce) { .go::after { transition: none; } }
   
+    /* song of the week. A small sign in the margin, the counterweight to
+       117 in the other corner. Narrow windows have no margin to put it in,
+       so there it comes back into the column. */
+    .sotw {
+      position: fixed;
+      top: 80px;
+      left: 30px;
+      max-width: 190px;
+      line-height: 1.5;
+    }
+
+    .sotw b {
+      display: block;
+      font-weight: normal;
+      font-size: 0.68rem;
+      letter-spacing: 0.07em;
+      color: #b4b4b4;
+    }
+
+    .sotw a {
+      position: relative;
+      display: inline-block;
+      font-size: 0.82rem;
+      color: #111111;
+      text-decoration: none;
+    }
+
+    .sotw a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1px;
+      background: #e0218a;
+      transition: width 300ms cubic-bezier(.2,.7,.3,1);
+    }
+
+    .sotw a:hover { color: #e0218a; }
+    .sotw a:hover::after { width: 100%; }
+
+    @media (prefers-reduced-motion: reduce) { .sotw a::after { transition: none; } }
+
+    @media (max-width: 1040px) {
+      .sotw { position: static; max-width: none; margin-bottom: 40px; }
+    }
+
     ::selection { background: #e0218a; color: #ffffff; }
 
     /* 117 */
@@ -87,6 +134,11 @@
   </style>
 </head>
 <body>
+  <aside class="sotw">
+    <b>song of the week</b>
+    <a href="https://music.apple.com/us/album/bad-at-love/1358793829?i=1358794868" rel="noopener" target="_blank">bad at love, halsey</a>
+  </aside>
+
   <nav class="ways">
     <a class="go" href="/blog/">some curated thoughts</a>
     <a class="go" href="/photos/">photo gallery</a>
