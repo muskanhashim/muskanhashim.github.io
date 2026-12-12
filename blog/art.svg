@@ -183,4 +183,14 @@
 <path d="M 168 282 Q 176 240 180 186"></path>
 <path d="M 180 186 Q 188 174 180 166 Q 172 174 180 186"></path>
   </symbol>
+  <symbol id="bread" viewBox="0 0 140 252">
+<path d="M 14 228 C 2 204, 18 186, 22 166 C 26 148, 18 136, 22 124"></path>
+<path d="M 27 220 C 41 198, 33 178, 45 158 C 53 144, 47 136, 55 128" opacity="0.5"></path>
+<path d="M 22 124 L 22 70 C 22 56, 42 48, 72 48 C 102 48, 122 56, 122 70 L 122 124 Z"></path>
+<path d="M 125 226 L 14 226"></path>
+<path d="M 14 238 L 125 238"></path>
+<path d="M 125 226 L 125 238"></path>
+<path d="M 97 226 L 97 238"></path>
+<path d="M 105 226 L 105 238" opacity="0.55"></path>
+  </symbol>
 </svg>
