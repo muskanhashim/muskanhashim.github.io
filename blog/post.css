@@ -275,6 +275,20 @@ article > p:last-of-type::after,
   vertical-align: baseline;
 }
 
+/* a piece that ends on a stanza ends on its last line, so the mark goes
+   there rather than dropping onto a line of its own underneath */
+article > p:last-of-type:has(> .ln:last-child)::after { content: none; }
+
+article > p:last-of-type > .ln:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: 0.5em;
+  background: var(--piece);
+  vertical-align: baseline;
+}
+
 article a {
   color: var(--ink);
   text-decoration: underline;
