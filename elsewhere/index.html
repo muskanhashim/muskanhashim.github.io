@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>elsewhere</title>
+  <meta name="author" content="Muskan Hashim" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: #999999;
+      --faint: #cdcdcd;
+      --accent: #e0218a;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--serif);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 56px 32px 120px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page { width: 100%; max-width: 980px; margin: 0 auto; }
+
+    h1 {
+      font-size: 1.1rem;
+      font-weight: normal;
+      letter-spacing: 0.02em;
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      padding-bottom: 12px;
+      margin-bottom: clamp(96px, 22vh, 210px);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .head a {
+      font-size: 1.1rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .head a:hover { color: var(--accent); }
+
+    a:focus-visible { outline: 1px solid var(--accent); outline-offset: 6px; }
+
+    ::selection { background: var(--accent); color: #ffffff; }
+
+    /* Each line is a thing somebody else made, and the whole line is the way
+       to it. Nothing here is dressed as a link: read straight down, the three
+       of them are a poem, and that is the only introduction they get. */
+    .things { display: flex; flex-direction: column; gap: clamp(40px, 7vh, 78px); }
+
+    .things a {
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1.22;
+    }
+
+    .w {
+      position: relative;
+      font-size: clamp(1.55rem, 4.4vw, 2.5rem);
+    }
+
+    /* the rule draws itself only when somebody reaches for the line */
+    .w::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 420ms cubic-bezier(.2,.7,.3,1);
+    }
+
+    .things a:hover .w { color: var(--accent); }
+    .things a:hover .w::after { width: 100%; }
+
+    /* who it is, kept under its breath until you are close enough to care */
+    .by {
+      display: inline-block;
+      margin-left: 0.9em;
+      font-style: normal;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      color: var(--faint);
+      white-space: nowrap;
+      transition: color 420ms ease;
+      vertical-align: 0.5em;
+    }
+
+    .things a:hover .by { color: var(--muted); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .w::after, .by { transition: none; }
+    }
+
+    @media (max-width: 620px) {
+      body { padding: 40px 18px 90px; }
+      .by { display: block; margin: 10px 0 0; vertical-align: 0; }
+    }
+
+    /* 117 */
+    .mark {
+      position: fixed;
+      right: 26px;
+      bottom: 26px;
+      text-align: center;
+      line-height: 1.04;
+      user-select: none;
+    }
+
+    .mark a { text-decoration: none; }
+
+    .mark i {
+      display: block;
+      font-style: normal;
+      font-size: 1.55rem;
+      color: #9a9a9a;
+      transition: color 400ms ease;
+    }
+
+    .mark a:hover i { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+
+    <div class="head">
+      <a href="/">&larr; back</a>
+      <h1>elsewhere</h1>
+    </div>
+
+    <div class="things">
+
+      <a href="https://music.apple.com/us/album/bad-at-love/1358793829?i=1358794868" rel="noopener" target="_blank"><span class="w">bad at love</span><i class="by">halsey</i></a>
+
+      <a href="https://music.apple.com/us/album/idontwannabeyouanymore/1440898929?i=1440899127" rel="noopener" target="_blank"><span class="w">idontwannabeyouanymore</span><i class="by">billie eilish</i></a>
+
+      <a href="https://www.youtube.com/watch?v=s6jkfduyaDo" rel="noopener" target="_blank"><span class="w">i won&rsquo;t be a bitch to my mom this christmas</span><i class="by">snl</i></a>
+
+    </div>
+
+  </div>
+
+  <span class="mark"><a href="/blog/nobodys-daughter.html" aria-label="nobody&rsquo;s daughter"><i>1</i></a><a href="/blog/to-a-dead-version-of-myself.html" aria-label="to a dead version of myself"><i>1</i></a><a href="/blog/the-only-thing.html" aria-label="the only thing i have is myself"><i>7</i></a></span>
+</body>
+</html>
