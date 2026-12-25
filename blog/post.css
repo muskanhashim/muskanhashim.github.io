@@ -152,6 +152,23 @@ article p.beat.ask { font-style: italic; }
   article p.beat { margin-left: -0.55em; }
 }
 
+/* the record. What the room said and what got typed is not her voice, so it
+   is not set in her type: the oath and the swearing-in come back in the
+   stenographer's letters, and everything around them stays Georgia. */
+.record {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.95;
+  color: var(--soft);
+  margin: 2.5em 0;
+}
+
+.record .ln { display: block; }
+
+@media (min-width: 900px) {
+  .record { margin-left: 1.4em; }
+}
+
 /* the smaller voice: an aside, an admission, a note to self */
 article p.hush {
   font-size: 0.95rem;
