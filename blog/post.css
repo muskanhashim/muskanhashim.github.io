@@ -237,6 +237,35 @@ article p.landing { margin-top: 2.6em; }
   margin: 1.9em 0;
 }
 
+/* a line that goes while you are reading it. Only ever on a sentence that
+   says so: the last words are faint, not gone, so attention still finds them. */
+.fading { color: var(--whisper); }
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .fading {
+    background-image: linear-gradient(90deg, var(--whisper) 0%, #eab8cf 46%, #f6dfeb 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* printed twice, a hair out of register. For the sentence about the thing
+   that is not overwritten but laid over what was already there. */
+.compounds { position: relative; display: inline-block; z-index: 0; }
+
+.compounds::before {
+  content: attr(data-echo);
+  position: absolute;
+  left: 0.16em;
+  top: 0.15em;
+  z-index: -1;
+  white-space: nowrap;
+  color: #d8d8d8;
+}
+
+@media (prefers-reduced-motion: reduce) { .compounds::before { display: none; } }
+
 /* a word let down onto the next line, close enough to keep the sentence */
 .drop { display: block; margin: 0.12em 0 0 1.8em; }
 
